@@ -394,54 +394,89 @@ class _ShipmentScreenState extends State<ShipmentScreen> {
           ),
           const SizedBox(height: 16),
 
-          Container(
-            decoration: const BoxDecoration(
-              border: Border.symmetric(
-                horizontal: BorderSide(color: Color(0xFFF1F5F9)),
+          if (order.isPriceCalculationPending)
+            Container(
+              decoration: const BoxDecoration(
+                border: Border.symmetric(
+                  horizontal: BorderSide(color: Color(0xFFF1F5F9)),
+                ),
               ),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-            child: (order.advanceNpr <= 0 || !order.showFinanceSummary)
-                ? Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'DUE COD',
-                        style: header7.copyWith(
-                          color: const Color(0xFF64748B),
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        'NPR ${_formatPrice(order.dueCodNpr)}',
-                        style: header5.copyWith(
-                          color: const Color(0xFFB45309),
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  )
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _buildFinanceColumnItem(
-                        'Total',
-                        'NPR ${_formatPrice(order.totalNpr)}',
-                        const Color(0xFF1E293B),
-                      ),
-                      _buildFinanceColumnItem(
-                        'Advance (${(order.totalNpr > 0 ? (order.advanceNpr / order.totalNpr * 100).toStringAsFixed(0) : '0')}%) ${order.hasAdvancePayment ? "(Paid)" : ""}',
-                        'NPR ${_formatPrice(order.advanceNpr)}',
-                        const Color(0xFF2563EB),
-                      ),
-                      _buildFinanceColumnItem(
-                        'Due COD (${(order.totalNpr > 0 ? (order.dueCodNpr / order.totalNpr * 100).toStringAsFixed(0) : '0')}%)',
-                        'NPR ${_formatPrice(order.dueCodNpr)}',
-                        const Color(0xFFB45309),
-                      ),
-                    ],
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFFFEDD5),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      FontAwesomeIcons.clock,
+                      size: 14,
+                      color: Color(0xFFB45309),
+                    ),
                   ),
-          ),
+                  const SizedBox(width: 10),
+                  Text(
+                    'Price Calculation Pending',
+                    style: header6.copyWith(
+                      color: const Color(0xFFB45309),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          else
+            Container(
+              decoration: const BoxDecoration(
+                border: Border.symmetric(
+                  horizontal: BorderSide(color: Color(0xFFF1F5F9)),
+                ),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              child: (order.advanceNpr <= 0 || !order.showFinanceSummary)
+                  ? Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'DUE COD',
+                          style: header7.copyWith(
+                            color: const Color(0xFF64748B),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          'NPR ${_formatPrice(order.dueCodNpr)}',
+                          style: header5.copyWith(
+                            color: const Color(0xFFB45309),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    )
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _buildFinanceColumnItem(
+                          'Total',
+                          'NPR ${_formatPrice(order.totalNpr)}',
+                          const Color(0xFF1E293B),
+                        ),
+                        _buildFinanceColumnItem(
+                          'Advance (${(order.totalNpr > 0 ? (order.advanceNpr / order.totalNpr * 100).toStringAsFixed(0) : '0')}%) ${order.hasAdvancePayment ? "(Paid)" : ""}',
+                          'NPR ${_formatPrice(order.advanceNpr)}',
+                          const Color(0xFF2563EB),
+                        ),
+                        _buildFinanceColumnItem(
+                          'Due COD (${(order.totalNpr > 0 ? (order.dueCodNpr / order.totalNpr * 100).toStringAsFixed(0) : '0')}%)',
+                          'NPR ${_formatPrice(order.dueCodNpr)}',
+                          const Color(0xFFB45309),
+                        ),
+                      ],
+                    ),
+            ),
 
           Padding(
             padding: const EdgeInsets.all(20),
@@ -469,7 +504,6 @@ class _ShipmentScreenState extends State<ShipmentScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
                 Builder(
                   builder: (context) {
                     final statusNorm = order.statusLabel.toLowerCase().trim();
@@ -485,7 +519,7 @@ class _ShipmentScreenState extends State<ShipmentScreen> {
                     final hasTrackingId = order.trackingId != null &&
                         order.trackingId!.trim().isNotEmpty;
 
-                    final canCancel = !isCancelled &&
+                    final canCancelCalculated = !isCancelled &&
                         !isDelivered &&
                         !isShipped &&
                         !hasTrackingId &&
@@ -497,45 +531,91 @@ class _ShipmentScreenState extends State<ShipmentScreen> {
                             rawStatusNorm.contains('approved') ||
                             rawStatusNorm.contains('quotation') ||
                             rawStatusNorm.contains('incoming'));
+                    final canCancel = order.canCancelFromApi ?? canCancelCalculated;
 
-                    return Row(
-                      children: [
-                        Expanded(
-                          child: _buildActionBtn(
-                            'Show breakdown',
-                            FontAwesomeIcons.listCheck,
-                            const Color(0xFF475569),
-                            onTap: () => _showBreakdownSheet(context, order),
-                          ),
-                        ),
-                        if (isDelivered || canCancel) ...[
-                          const SizedBox(width: 12),
-                          if (isDelivered)
-                            Expanded(
-                              child: _buildActionBtn(
-                                'Review',
-                                FontAwesomeIcons.star,
-                                Colors.orange,
-                              ),
-                            )
-                          else if (canCancel)
-                            Expanded(
-                              child: _buildActionBtn(
-                                'Cancel',
-                                FontAwesomeIcons.circleXmark,
-                                const Color(0xFF475569),
-                                onTap: () => Get.dialog(
-                                  _buildConfirmationDialog(
-                                    title: 'Cancel Order',
-                                    message:
-                                        'Are you sure you want to cancel this order?',
-                                    onConfirm: () =>
-                                        controller.cancelOrder(order.id),
+                    if (order.isPriceCalculationPending) {
+                      if (!isDelivered && !canCancel) {
+                        return const SizedBox.shrink();
+                      }
+                      return Column(
+                        children: [
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              if (isDelivered)
+                                Expanded(
+                                  child: _buildActionBtn(
+                                    'Review',
+                                    FontAwesomeIcons.star,
+                                    Colors.orange,
+                                  ),
+                                )
+                              else if (canCancel)
+                                Expanded(
+                                  child: _buildActionBtn(
+                                    'Cancel',
+                                    FontAwesomeIcons.circleXmark,
+                                    const Color(0xFF475569),
+                                    onTap: () => Get.dialog(
+                                      _buildConfirmationDialog(
+                                        title: 'Cancel Order',
+                                        message:
+                                            'Are you sure you want to cancel this order?',
+                                        onConfirm: () =>
+                                            controller.cancelOrder(order.id),
+                                      ),
+                                    ),
                                   ),
                                 ),
+                            ],
+                          ),
+                        ],
+                      );
+                    }
+
+                    return Column(
+                      children: [
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _buildActionBtn(
+                                'Show breakdown',
+                                FontAwesomeIcons.listCheck,
+                                const Color(0xFF475569),
+                                onTap: () => _showBreakdownSheet(context, order),
                               ),
                             ),
-                        ],
+                            if (isDelivered || canCancel) ...[
+                              const SizedBox(width: 12),
+                              if (isDelivered)
+                                Expanded(
+                                  child: _buildActionBtn(
+                                    'Review',
+                                    FontAwesomeIcons.star,
+                                    Colors.orange,
+                                  ),
+                                )
+                              else if (canCancel)
+                                Expanded(
+                                  child: _buildActionBtn(
+                                    'Cancel',
+                                    FontAwesomeIcons.circleXmark,
+                                    const Color(0xFF475569),
+                                    onTap: () => Get.dialog(
+                                      _buildConfirmationDialog(
+                                        title: 'Cancel Order',
+                                        message:
+                                            'Are you sure you want to cancel this order?',
+                                        onConfirm: () =>
+                                            controller.cancelOrder(order.id),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ],
+                        ),
                       ],
                     );
                   },

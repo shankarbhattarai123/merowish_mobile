@@ -35,7 +35,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _phoneController = TextEditingController(text: user?.mobileNumber ?? '');
     _dobController = TextEditingController(text: user?.dateOfBirth ?? '');
     _selectedGender = user?.gender ?? 'Male';
-    _selectedGender = user?.gender ?? 'Male';
   }
 
   @override
@@ -163,12 +162,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       icon: Icons.person_outline_rounded,
                     ),
                     const SizedBox(height: 20),
-                    const SizedBox(height: 20),
                     _buildTextField(
                       label: 'Email Address',
                       controller: _emailController,
                       icon: Icons.email_outlined,
-                      enabled: false,
+                      keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 20),
                     _buildTextField(
@@ -442,15 +440,20 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             );
           } catch (e) {
             EasyLoading.dismiss();
+            final errorMsg = authController.extractErrorMessage(
+              e,
+              defaultMsg: 'Could not update profile. Please try again.',
+            );
             Get.snackbar(
               'Update Failed',
-              'Could not update profile. Please try again.',
+              errorMsg,
               backgroundColor: const Color(0xFFFEF2F2),
               colorText: const Color(0xFF991B1B),
               icon: const Icon(Icons.error_outline_rounded,
                   color: Color(0xFF991B1B)),
               snackPosition: SnackPosition.BOTTOM,
               margin: const EdgeInsets.all(20),
+              duration: const Duration(seconds: 4),
             );
           }
         },

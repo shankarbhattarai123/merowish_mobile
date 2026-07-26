@@ -43,7 +43,10 @@ class OrderDetailScreen extends StatelessWidget {
             const SizedBox(height: 24),
 
             // Price Details
-            _buildPriceSummary(isDark),
+            if (order.isPriceCalculationPending)
+              _buildPendingPriceSummary(isDark)
+            else
+              _buildPriceSummary(isDark),
             const SizedBox(height: 40),
           ],
         ),
@@ -243,6 +246,45 @@ class OrderDetailScreen extends StatelessWidget {
             ],
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildPendingPriceSummary(bool isDark) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: isDark ? ThemeColor.slate800 : ThemeColor.slate50,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: const Color(0xFFFDE68A),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: const BoxDecoration(
+              color: Color(0xFFFFEDD5),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.access_time_rounded,
+              size: 20,
+              color: Color(0xFFB45309),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            'Price Calculation Pending',
+            style: header5.copyWith(
+              color: const Color(0xFFB45309),
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
       ),
     );
   }

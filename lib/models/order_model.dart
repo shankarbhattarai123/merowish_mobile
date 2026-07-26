@@ -51,6 +51,9 @@ class OrderModel {
   final String? orderFlow;
   final String? orderBy;
   final bool showFinanceSummary;
+  final bool isPriceCalculationPending;
+  final bool showBreakdown;
+  final bool? canCancelFromApi;
 
   OrderModel({
     required this.id,
@@ -98,6 +101,9 @@ class OrderModel {
     this.orderFlow,
     this.orderBy,
     this.showFinanceSummary = true,
+    this.isPriceCalculationPending = false,
+    this.showBreakdown = true,
+    this.canCancelFromApi,
   });
 
   OrderModel copyWith({
@@ -146,6 +152,9 @@ class OrderModel {
     String? orderFlow,
     String? orderBy,
     bool? showFinanceSummary,
+    bool? isPriceCalculationPending,
+    bool? showBreakdown,
+    bool? canCancelFromApi,
   }) {
     return OrderModel(
       id: id ?? this.id,
@@ -193,6 +202,10 @@ class OrderModel {
       orderFlow: orderFlow ?? this.orderFlow,
       orderBy: orderBy ?? this.orderBy,
       showFinanceSummary: showFinanceSummary ?? this.showFinanceSummary,
+      isPriceCalculationPending:
+          isPriceCalculationPending ?? this.isPriceCalculationPending,
+      showBreakdown: showBreakdown ?? this.showBreakdown,
+      canCancelFromApi: canCancelFromApi ?? this.canCancelFromApi,
     );
   }
 }

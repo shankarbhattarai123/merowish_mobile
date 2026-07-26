@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:merowish/core/auth/controller/auth_controller.dart';
@@ -65,8 +65,33 @@ class ImagePickerController extends GetxController {
       try {
         final AuthController authController = Get.find<AuthController>();
         await authController.updateProfile(profileImage: croppedFile);
+        Get.snackbar(
+          'Success',
+          'Profile picture updated successfully',
+          backgroundColor: const Color(0xFFDCFCE7),
+          colorText: const Color(0xFF15803D),
+          icon: const Icon(Icons.check_circle_rounded, color: Color(0xFF15803D)),
+          snackPosition: SnackPosition.BOTTOM,
+          margin: const EdgeInsets.all(20),
+        );
       } catch (e) {
         debugPrint('ImagePickerController: Auto-save failed: $e');
+        fileName.value = null;
+        final AuthController authController = Get.find<AuthController>();
+        final errorMsg = authController.extractErrorMessage(
+          e,
+          defaultMsg: 'Failed to update profile picture. Please try again.',
+        );
+        Get.snackbar(
+          'Validation Error',
+          errorMsg,
+          backgroundColor: const Color(0xFFFEF2F2),
+          colorText: const Color(0xFF991B1B),
+          icon: const Icon(Icons.error_outline_rounded, color: Color(0xFF991B1B)),
+          snackPosition: SnackPosition.BOTTOM,
+          margin: const EdgeInsets.all(20),
+          duration: const Duration(seconds: 4),
+        );
       }
     }
     _isUploading(false);

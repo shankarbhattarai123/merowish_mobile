@@ -174,8 +174,8 @@ class OrderController extends GetxController {
                     'total',
                   ]),
                   advanceNpr: p(['advance_payment', 'advance_npr']),
-                  dueCodNpr: p(['pending_payment', 'due_cod_npr']) != 0
-                      ? p(['pending_payment', 'due_cod_npr'])
+                  dueCodNpr: p(['pending_payment', 'due_cod_npr', 'due_npr', 'cod_npr']) != 0
+                      ? p(['pending_payment', 'due_cod_npr', 'due_npr', 'cod_npr'])
                       : (p([
                               'final_amount',
                               'total_npr',
@@ -549,6 +549,20 @@ class OrderController extends GetxController {
                                       ?.toString()
                                       .toLowerCase() ==
                                   'true')),
+                  isPriceCalculationPending:
+                      e['is_price_calculation_pending'] == true ||
+                      (e['is_price_calculation_pending']
+                              ?.toString()
+                              .toLowerCase() ==
+                          'true'),
+                  showBreakdown: e['show_breakdown'] == null
+                      ? true
+                      : (e['show_breakdown'] == true ||
+                          e['show_breakdown']?.toString().toLowerCase() ==
+                              'true'),
+                  canCancelFromApi: e['can_cancel'] is bool
+                      ? e['can_cancel'] as bool
+                      : null,
                 );
               })
               .whereType<OrderModel>()

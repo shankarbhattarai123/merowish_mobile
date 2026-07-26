@@ -219,6 +219,56 @@ class AuthController extends GetxController {
     }
   }
 
+  String extractErrorMessage(
+    dynamic e, {
+    String defaultMsg = 'Failed to update profile',
+  }) {
+    if (e is dio.DioException) {
+      final responseData = e.response?.data;
+      if (responseData is Map) {
+        if (responseData['errors'] is Map) {
+          final errorsMap = responseData['errors'] as Map;
+          final messages = <String>[];
+          errorsMap.forEach((key, val) {
+            if (val is List && val.isNotEmpty) {
+              messages.add(val.map((item) => item.toString()).join('\n'));
+            } else if (val is String && val.trim().isNotEmpty) {
+              messages.add(val.trim());
+            }
+          });
+          if (messages.isNotEmpty) {
+            return messages.join('\n');
+          }
+        }
+
+        if (responseData['message'] != null &&
+            responseData['message'].toString().trim().isNotEmpty) {
+          return responseData['message'].toString().trim();
+        }
+
+        if (responseData['error'] != null &&
+            responseData['error'].toString().trim().isNotEmpty) {
+          return responseData['error'].toString().trim();
+        }
+      } else if (responseData is String && responseData.trim().isNotEmpty) {
+        return responseData.trim();
+      } else if (e.message != null && e.message!.trim().isNotEmpty) {
+        return e.message!.trim();
+      }
+    }
+
+    if (e != null) {
+      final str = e.toString().trim();
+      if (str.startsWith('Exception: ')) {
+        return str.substring(11);
+      }
+      if (str.isNotEmpty && str != 'null') {
+        return str;
+      }
+    }
+    return defaultMsg;
+  }
+
   Future<String> changePassword({
     required String currentPassword,
     required String newPassword,
