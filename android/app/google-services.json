@@ -1,0 +1,106 @@
+{
+  "project_info": {
+    "project_number": "999698625920",
+    "project_id": "merowish",
+    "storage_bucket": "merowish.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:999698625920:android:6175b212adf2f225303d65",
+        "android_client_info": {
+          "package_name": "com.merowish"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "999698625920-mgc56irjqhqg9qskcfhb4dr6651io0el.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClqMmru7OTKxLOWCNt_uCsbBA-t_qGVlI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "999698625920-0lcvjri1fok2smb93881e63rkb8qnl63.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "999698625920-d499jvardpk9njrhkd3heqgis4av4f7a.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.merowish.app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:999698625920:android:198e189bb4bc87e9303d65",
+        "android_client_info": {
+          "package_name": "com.merowish.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "999698625920-nevn190vfl24ltug7d9nqbiq359c2bv2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.merowish.app",
+            "certificate_hash": "609859016c668be083e5e833d768f6f39d9e7a62"
+          }
+        },
+        {
+          "client_id": "999698625920-qr58s21p44euf4sesb0bat798tothoem.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.merowish.app",
+            "certificate_hash": "92b95407a4248b53e1d6e64359300f6a73e3de9d"
+          }
+        },
+        {
+          "client_id": "999698625920-smoquqv1b335s49gjsmho4d67q04uvli.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.merowish.app",
+            "certificate_hash": "7b66e4a0aaf177e19c9472ced207bea49ef37a05"
+          }
+        },
+        {
+          "client_id": "999698625920-mgc56irjqhqg9qskcfhb4dr6651io0el.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClqMmru7OTKxLOWCNt_uCsbBA-t_qGVlI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "999698625920-0lcvjri1fok2smb93881e63rkb8qnl63.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "999698625920-d499jvardpk9njrhkd3heqgis4av4f7a.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.merowish.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

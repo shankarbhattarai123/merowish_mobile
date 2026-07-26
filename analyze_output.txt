@@ -1,0 +1,21 @@
+Analyzing merowish...                                           
+
+warning • Unused import: 'package:flutter_screenutil/flutter_screenutil.dart' • lib/core/auth/screens/login_screen.dart:1:8 • unused_import
+   info • Unnecessary use of multiple underscores • lib/core/home/screens/home_screen.dart:315:56 • unnecessary_underscores
+  error • The argument type 'RxInt' can't be assigned to the parameter type 'int?'.  • lib/core/main/screens/main_screen.dart:77:24 • argument_type_not_assignable
+  error • A negation operand must have a static type of 'bool' • lib/core/main/screens/main_screen.dart:84:28 • non_bool_negation_expression
+  error • Conditions must have a static type of 'bool' • lib/core/main/screens/main_screen.dart:88:26 • non_bool_condition
+  error • Conditions must have a static type of 'bool' • lib/core/main/screens/main_screen.dart:114:22 • non_bool_condition
+  error • Conditions must have a static type of 'bool' • lib/core/main/screens/main_screen.dart:117:21 • non_bool_condition
+  error • Conditions must have a static type of 'bool' • lib/core/main/screens/main_screen.dart:122:26 • non_bool_condition
+  error • Conditions must have a static type of 'bool' • lib/core/main/screens/main_screen.dart:239:28 • non_bool_condition
+  error • Conditions must have a static type of 'bool' • lib/core/main/screens/main_screen.dart:242:31 • non_bool_condition
+  error • Conditions must have a static type of 'bool' • lib/core/main/screens/main_screen.dart:252:30 • non_bool_condition
+  error • Conditions must have a static type of 'bool' • lib/core/main/screens/main_screen.dart:262:28 • non_bool_condition
+   info • The type of the right operand ('int') isn't a subtype or a supertype of the left operand ('RxInt') • lib/core/main/screens/main_screen.dart:412:46 • unrelated_type_equality_checks
+   info • The type of the right operand ('int') isn't a subtype or a supertype of the left operand ('RxInt') • lib/core/main/screens/main_screen.dart:418:39 • unrelated_type_equality_checks
+   info • The type of the right operand ('int') isn't a subtype or a supertype of the left operand ('RxInt') • lib/core/main/screens/main_screen.dart:419:46 • unrelated_type_equality_checks
+   info • The type of the right operand ('int') isn't a subtype or a supertype of the left operand ('RxInt') • lib/core/main/screens/main_screen.dart:429:46 • unrelated_type_equality_checks
+   info • The import of 'package:flutter/foundation.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' • lib/main.dart:7:8 • unnecessary_import
+
+17 issues found. (ran in 2.6s)

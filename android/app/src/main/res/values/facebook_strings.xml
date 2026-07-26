@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="facebook_app_id">3138793772980168</string>
+    <string name="app_name">merowish</string>
+    <string name="fb_login_protocol_scheme">fb3138793772980168</string>
+    <string name="facebook_client_token">1469d6b6ac85df30e1a2fe83f32f4597</string>
+</resources>

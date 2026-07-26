@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="google" content="notranslate">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="csrf-token" content="XldAPAzT636nKQNtUjFZ7rM0484vGznbvYxZ7IYF">
+    <meta name="application-name" content="Merowish">
+    <meta name="apple-mobile-web-app-title" content="Merowish">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Merowish">
+    <meta name="keywords" content="Merowish ,You Wish it, We Deliver It." />
+    <title>Help Center</title>
+    <link rel="canonical" href="https://merowish.com.np/help-center">
+
+    <link rel="icon" type="image/png" href="/assets/img/favicon/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/pwa/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+        <link rel="preload" as="style" href="https://merowish.com.np/build/assets/app-BRKWvek_.css" /><link rel="modulepreload" as="script" href="https://merowish.com.np/build/assets/app-l0sNRNKZ.js" /><link rel="stylesheet" href="https://merowish.com.np/build/assets/app-BRKWvek_.css" data-navigate-track="reload" /><script type="module" src="https://merowish.com.np/build/assets/app-l0sNRNKZ.js" data-navigate-track="reload"></script>    <link rel="stylesheet" href="/assets/css/merowish-browser.css?v=1.0.5">
+    <template data-merowish-notification-config>{"csrfToken":"XldAPAzT636nKQNtUjFZ7rM0484vGznbvYxZ7IYF","firebaseConfig":{"apiKey":"AIzaSyCYtbrRMdW_KwnHTtvRgGLYhcGWB0AfrMk","authDomain":"merowish.firebaseapp.com","projectId":"merowish","storageBucket":"merowish.firebasestorage.app","messagingSenderId":"999698625920","appId":"1:999698625920:web:bdd0909a3d064e67303d65","measurementId":"G-4BC3ZLBR45"},"isAuthenticated":false,"registerDeviceUrl":"https:\/\/merowish.com.np\/notifications\/browser\/device","unregisterDeviceUrl":"https:\/\/merowish.com.np\/notifications\/browser\/device","vapidKey":"BDtf3RqkyTb9nn24tCCiE4jWE_gQjE_r2UcOzDjzARoUYAzLDh8ORz_9m0D0oPUzfb74JjI1FdOBHm4F4Nw6ECQ","userId":null}</template>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-messaging.js"></script>
+    <script defer src="/assets/js/pwa.js?v=1.0.5"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script src="/assets/js/jquery-3.6.0.js"></script>
+        <script src="/assets/js/toaster.js?v=1775728094"></script>
+    <script src="/assets/js/merowish-browser.js?v=1.0.5"></script>
+    <script defer src="/assets/js/content-protection.js?v=1.0.5"></script>
+    
+    <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak] {display: none !important;}[wire\:cloak] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+<body x-data="merowishLayoutShell()" x-init="boot()" class="min-h-screen" data-merowish-sync-browser-notifications="false">
+    <div class="mw-shell">
+        <aside
+        x-cloak
+        x-show="appPromotionVisible"
+        data-app-promotion
+        data-has-app-store="true"
+        data-has-play-store="true"
+        aria-label="Download the Merowish app"
+    >
+        <div
+            x-show="appPromotionPlatform !== 'desktop'"
+            x-transition.opacity.duration.200ms
+            class="border-b border-slate-200 bg-white px-3 py-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 lg:hidden"
+        >
+            <div class="mx-auto flex max-w-xl items-center gap-3">
+                <button
+                    type="button"
+                    @click="dismissAppPromotion()"
+                    class="flex size-8 shrink-0 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                    aria-label="Dismiss app download promotion"
+                >
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+
+                <img src="/pwa/icons/icon-192.png" alt="Merowish app" class="size-14 shrink-0 rounded-2xl shadow-sm ring-1 ring-slate-900/10">
+
+                <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-black text-slate-900 dark:text-white">Merowish App</p>
+                    <p class="text-xs leading-5 text-slate-500 dark:text-slate-400">Shop faster and track orders on the go.</p>
+                </div>
+
+                <div class="flex shrink-0 flex-col gap-1.5 min-[390px]:flex-row">
+                                            <a
+                            x-show="appPromotionPlatform === 'ios' || appPromotionPlatform === 'mobile'"
+                            href="https://apps.apple.com/au/app/merowish/id6767874633"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-slate-900 px-3 text-[11px] font-black text-white transition hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+                            aria-label="Download Merowish on the App Store"
+                        >
+                            <i class="fab fa-apple text-sm" aria-hidden="true"></i>
+                            <span>App Store</span>
+                        </a>
+                    
+                                            <a
+                            x-show="appPromotionPlatform === 'android' || appPromotionPlatform === 'mobile'"
+                            href="https://play.google.com/store/apps/details?id=com.merowish.app"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-indigo-600 px-3 text-[11px] font-black text-white transition hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                            aria-label="Get Merowish on Google Play"
+                        >
+                            <i class="fab fa-google-play text-xs" aria-hidden="true"></i>
+                            <span>Google Play</span>
+                        </a>
+                                    </div>
+            </div>
+        </div>
+
+        <div
+            x-show="appPromotionPlatform === 'desktop'"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="translate-y-3 opacity-0"
+            x-transition:enter-end="translate-y-0 opacity-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="translate-y-0 opacity-100"
+            x-transition:leave-end="translate-y-3 opacity-0"
+            class="fixed bottom-6 right-6 z-[90] hidden w-[min(24rem,calc(100vw-3rem))] overflow-hidden rounded-[28px] border border-white/60 bg-white/95 p-5 shadow-[0_24px_70px_rgba(15,23,42,0.22)] backdrop-blur-xl dark:border-slate-700/80 dark:bg-slate-900/95 lg:block"
+        >
+            <button
+                type="button"
+                @click="dismissAppPromotion()"
+                class="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                aria-label="Dismiss app download promotion"
+            >
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+
+            <div class="flex items-center gap-4 pr-8">
+                <img src="/pwa/icons/icon-192.png" alt="Merowish app" class="size-16 shrink-0 rounded-[20px] shadow-md ring-1 ring-slate-900/10">
+                <div>
+                    <p class="text-xs font-black uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">Merowish mobile app</p>
+                    <h2 class="mt-1 text-xl font-black text-slate-900 dark:text-white">Your wishes, one tap away.</h2>
+                </div>
+            </div>
+
+            <p class="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-300">Shop global stores, create orders, and follow every shipment from your phone.</p>
+
+            <div class="mt-4 grid gap-2 sm:grid-cols-2">
+                                    <a
+                        href="https://apps.apple.com/au/app/merowish/id6767874633"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-3 rounded-2xl bg-slate-900 px-4 py-3 text-white transition hover:-translate-y-0.5 hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+                    >
+                        <i class="fab fa-apple text-2xl" aria-hidden="true"></i>
+                        <span><span class="block text-[9px] leading-none opacity-70">Download on the</span><span class="mt-1 block text-xs font-black">App Store</span></span>
+                    </a>
+                
+                                    <a
+                        href="https://play.google.com/store/apps/details?id=com.merowish.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-3 rounded-2xl bg-indigo-600 px-4 py-3 text-white transition hover:-translate-y-0.5 hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    >
+                        <i class="fab fa-google-play text-xl" aria-hidden="true"></i>
+                        <span><span class="block text-[9px] leading-none text-indigo-100">Get it on</span><span class="mt-1 block text-xs font-black">Google Play</span></span>
+                    </a>
+                            </div>
+        </div>
+    </aside>
+
+        <header class="mw-desktop-header hidden lg:block sticky top-0 z-[100] glass-nav">
+            <div class="mx-auto flex max-w-[1400px] items-center justify-between gap-8 px-6 py-3">
+                <div class="flex items-center gap-10">
+                    <a href="https://merowish.com.np" class="mw-desktop-brand" aria-label="Merowish">
+                        <img src="/merowish-light.png" alt="Merowish" class="mw-brand-logo-light mw-brand-logo-desktop">
+                        <img src="/merowish-dark.png" alt="Merowish" class="mw-brand-logo-dark mw-brand-logo-desktop">
+                    </a>
+                    <nav class="flex items-center gap-6 text-sm font-bold text-slate-500">
+                        <a href="https://merowish.com.np" class="hover:text-indigo-600 transition-colors">Home</a>
+                        <a href="https://merowish.com.np/calculator" class="hover:text-indigo-600 transition-colors">Cost Calculator</a>
+                        <a href="https://merowish.com.np/create-order" class="hover:text-indigo-600 transition-colors">Create Order</a>
+                        <a href="https://merowish.com.np/myshipments" class="hover:text-indigo-600 transition-colors">Orders</a>
+                    </nav>
+                </div>
+
+                <div class="mw-desktop-search">
+                                            <div class="hidden w-full lg:block">
+    <section class="homepage-social-search w-full" data-placeholders='["Search Amazon, Flipkart, or Myntra products..."]'>
+                    <script async src="https://cse.google.com/cse.js?cx=f5204c9b50ae04b1f"></script>
+                <div
+                class="gcse-searchbox-only"
+                data-resultsUrl="/search-results"
+                data-queryParameterName="q"
+                data-enableAutoComplete="true"
+                data-autoCompleteMaxCompletions="5"
+            ></div>
+            </section>
+</div>
+                                    </div>
+
+                <div class="flex items-center gap-5">
+                    <a href="https://merowish.com.np/login" class="text-slate-500 hover:text-indigo-600 transition-colors" aria-label="Wishlist">
+                        <i class="far fa-heart text-xl"></i>
+                    </a>
+                    <a href="https://merowish.com.np/login" class="mw-cart-link text-slate-500 hover:text-indigo-600 transition-colors" aria-label="Cart">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                                            </a>
+                    <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+                                            <a href="https://merowish.com.np/login" class="rounded-full bg-[linear-gradient(135deg,#7c3aed,#ec4899)] px-5 py-3 text-sm font-black text-white shadow-[0_16px_30px_rgba(124,58,237,0.24)]">Login</a>
+                                    </div>
+            </div>
+        </header>
+
+        <div class="mw-home-mobile-header relative px-5 pb-6 pt-5 lg:hidden mb-6">
+            <div class="flex justify-between items-center mb-2">
+                <a href="https://merowish.com.np" class="mw-mobile-brand" aria-label="Merowish">
+                    <img src="/merowish-dark.png" alt="Merowish" class="mw-brand-logo-mobile">
+                </a>
+                <div class="flex gap-2">
+                    <a href="https://merowish.com.np/login" class="mw-cart-link flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md">
+                        <i class="fas fa-shopping-cart"></i>
+                                            </a>
+                    <button type="button" @click="openNotificationSheet()" class="relative flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md">
+                        <i class="far fa-bell"></i>
+                        <span
+                            x-cloak
+                            x-show="showNotificationIndicator"
+                            :class="notificationIndicatorClass"
+                            class="absolute right-2 top-2 h-2 w-2 rounded-full border-2 border-indigo-600"
+                        ></span>
+                    </button>
+                </div>
+            </div>
+            <p class="text-indigo-100 text-sm mb-2">Hello, <span class="text-white font-bold">Guest</span> 👋</p>
+
+                    </div>
+
+        <main class="mw-page-wrap">
+                <template data-help-center-faqs>[{"id":10,"question":"Full Cash On Delivery - COD","answer":"We Offer Full Cash on Delivery Facilities as well with a Credit Value Threshold along with your Respective Membership Plan"},{"id":9,"question":"10% Advance For Orders","answer":"10% Advance is the Token Amount which will be collected as Order Confirmation Amount as you know this is International Shipment we have to Pay to Online Sellers 100% on Your Behalf. 1st Time in Nepal we had introduced this Partial Payment Facilities."},{"id":8,"question":"Payment Options","answer":"We have Integrated payment facilities with Esewa & Khalti Payment Gateways"},{"id":7,"question":"Home Delivery","answer":"Yes, We Provide Free Door Step Home Delivery All Over Nepal in Major Cities"},{"id":5,"question":"Delivery Timeline","answer":"Amazon Delivery In Nepal within 5-7 Working Days"},{"id":2,"question":"How to Order?","answer":"Just, share the product link which you wish to Buy. Rest of all our team will handle it"},{"id":1,"question":"Cost Calculator","answer":"We Have Totally Transparent Cost Calculator System without any hidden charges."}]</template>
+    <main class="mx-auto mt-8 max-w-[1400px] px-4 sm:px-6 md:mt-10" x-data="helpCenterPage()" data-help-center-page data-ticket-modal-open="false">
+        <div class="mb-8 text-center md:mb-12">
+            <h1 class="mb-2 text-xl font-black text-slate-900 md:text-4xl">How can we help you?</h1>
+            <p class="text-sm text-slate-500 md:text-base">Find answers, contact support, or chat with our team — we're here for you.</p>
+        </div>
+
+        <div class="mb-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-6 md:mb-16">
+            <a href="tel:9779845925880" class="block rounded-2xl border border-slate-100 bg-white p-4 text-center transition-all hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg md:rounded-3xl md:p-6">
+                <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-xl text-indigo-600 md:mb-4 md:h-16 md:w-16 md:rounded-2xl md:text-2xl">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3 class="mb-1 text-base font-bold text-slate-800 md:text-lg">Call Support</h3>
+                <p class="text-xs text-slate-400 md:text-sm">Speak directly with our team</p>
+                <p class="mt-2 text-xs font-bold text-indigo-600 md:mt-3 md:text-sm">9779845925880</p>
+                <p class="mt-1 text-[10px] text-slate-500 md:text-xs">📞 Sun–Fri, 10 AM – 6 PM</p>
+            </a>
+
+            <button type="button" @click="openTicketModal()" class="rounded-2xl border border-slate-100 bg-white p-4 text-center transition-all hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg md:rounded-3xl md:p-6">
+                <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-xl text-indigo-600 md:mb-4 md:h-16 md:w-16 md:rounded-2xl md:text-2xl">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <h3 class="mb-1 text-base font-bold text-slate-800 md:text-lg">Contact Us</h3>
+                <p class="text-xs text-slate-400 md:text-sm">Submit a support ticket</p>
+                <p class="mt-2 text-xs font-bold text-indigo-600 md:mt-3 md:text-sm">We'll respond within 24h</p>
+            </button>
+
+            <a href="https://merowish.com.np/live-chat" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-100 bg-white p-4 text-center transition-all hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg md:rounded-3xl md:p-6">
+                <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-xl text-indigo-600 md:mb-4 md:h-16 md:w-16 md:rounded-2xl md:text-2xl">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <h3 class="mb-1 text-base font-bold text-slate-800 md:text-lg">Live Chat</h3>
+                <p class="text-xs text-slate-400 md:text-sm">Chat with MeroAI and reach our live team</p>
+                <p class="mt-2 text-xs font-bold text-indigo-600 md:mt-3 md:text-sm">We&apos;re Available</p>
+                <p class="mt-1 text-[10px] text-slate-500 md:text-xs">💬 Human Support: Sun–Fri, 10 AM – 6 PM</p>
+            </a>
+
+            <a href="/cdn-cgi/l/email-protection#98d5fdeaf7eff1ebf0b8d1f6ecf4b6b8d4f7fff1ebecf1fb" class="block rounded-2xl border border-slate-100 bg-white p-4 text-center transition-all hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg md:rounded-3xl md:p-6">
+                <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-xl text-indigo-600 md:mb-4 md:h-16 md:w-16 md:rounded-2xl md:text-2xl">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3 class="mb-1 text-base font-bold text-slate-800 md:text-lg">Email Support</h3>
+                <p class="text-xs text-slate-400 md:text-sm">Send us an email</p>
+                <p class="mt-2 text-xs font-bold text-indigo-600 md:mt-3 md:text-sm">Merowish Intl. Logistic</p>
+            </a>
+        </div>
+
+        <section class="mb-12 rounded-2xl border border-slate-100 bg-white p-5 md:mb-16 md:rounded-3xl md:p-8">
+            <div class="mb-4 flex items-center gap-2 md:mb-6 md:gap-3">
+                <i class="fas fa-question-circle text-xl text-indigo-500 md:text-2xl"></i>
+                <h2 class="text-xl font-black text-slate-900 md:text-2xl">Frequent Questions</h2>
+            </div>
+            <p class="mb-6 text-sm text-slate-500 md:mb-8 md:text-base">We get asked these questions a lot, so we made this small section to help you out identifying what you need faster.</p>
+
+            <div class="relative mb-6">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400"></i>
+                <input type="text" x-model="search" placeholder="Search for answers..." class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-indigo-500 focus:bg-white">
+            </div>
+
+            <div class="space-y-1 md:space-y-2" x-show="filteredFaqs.length > 0">
+                                    <article x-show="matchesFaq('Full Cash On Delivery - COD', 'We Offer Full Cash on Delivery Facilities as well with a Credit Value Threshold along with your Respective Membership Plan')" x-cloak class="border-b border-slate-200 last:border-b-0">
+                        <button type="button" @click="toggle(10)" class="flex w-full items-center justify-between py-4 text-left font-semibold text-slate-800">
+                            <span>Full Cash On Delivery - COD</span>
+                            <i class="fas fa-chevron-down text-slate-400 transition-transform" :class="isOpen(10) ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="isOpen(10)" class="pb-4 text-sm leading-7 text-slate-600">
+                            We Offer Full Cash on Delivery Facilities as well with a Credit Value Threshold along with your Respective Membership Plan
+                        </div>
+                    </article>
+                                    <article x-show="matchesFaq('10% Advance For Orders', '10% Advance is the Token Amount which will be collected as Order Confirmation Amount as you know this is International Shipment we have to Pay to Online Sellers 100% on Your Behalf. 1st Time in Nepal we had introduced this Partial Payment Facilities.')" x-cloak class="border-b border-slate-200 last:border-b-0">
+                        <button type="button" @click="toggle(9)" class="flex w-full items-center justify-between py-4 text-left font-semibold text-slate-800">
+                            <span>10% Advance For Orders</span>
+                            <i class="fas fa-chevron-down text-slate-400 transition-transform" :class="isOpen(9) ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="isOpen(9)" class="pb-4 text-sm leading-7 text-slate-600">
+                            10% Advance is the Token Amount which will be collected as Order Confirmation Amount as you know this is International Shipment we have to Pay to Online Sellers 100% on Your Behalf. 1st Time in Nepal we had introduced this Partial Payment Facilities.
+                        </div>
+                    </article>
+                                    <article x-show="matchesFaq('Payment Options', 'We have Integrated payment facilities with Esewa \u0026 Khalti Payment Gateways')" x-cloak class="border-b border-slate-200 last:border-b-0">
+                        <button type="button" @click="toggle(8)" class="flex w-full items-center justify-between py-4 text-left font-semibold text-slate-800">
+                            <span>Payment Options</span>
+                            <i class="fas fa-chevron-down text-slate-400 transition-transform" :class="isOpen(8) ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="isOpen(8)" class="pb-4 text-sm leading-7 text-slate-600">
+                            We have Integrated payment facilities with Esewa &amp; Khalti Payment Gateways
+                        </div>
+                    </article>
+                                    <article x-show="matchesFaq('Home Delivery', 'Yes, We Provide Free Door Step Home Delivery All Over Nepal in Major Cities')" x-cloak class="border-b border-slate-200 last:border-b-0">
+                        <button type="button" @click="toggle(7)" class="flex w-full items-center justify-between py-4 text-left font-semibold text-slate-800">
+                            <span>Home Delivery</span>
+                            <i class="fas fa-chevron-down text-slate-400 transition-transform" :class="isOpen(7) ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="isOpen(7)" class="pb-4 text-sm leading-7 text-slate-600">
+                            Yes, We Provide Free Door Step Home Delivery All Over Nepal in Major Cities
+                        </div>
+                    </article>
+                                    <article x-show="matchesFaq('Delivery Timeline', 'Amazon Delivery In Nepal within 5-7 Working Days')" x-cloak class="border-b border-slate-200 last:border-b-0">
+                        <button type="button" @click="toggle(5)" class="flex w-full items-center justify-between py-4 text-left font-semibold text-slate-800">
+                            <span>Delivery Timeline</span>
+                            <i class="fas fa-chevron-down text-slate-400 transition-transform" :class="isOpen(5) ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="isOpen(5)" class="pb-4 text-sm leading-7 text-slate-600">
+                            Amazon Delivery In Nepal within 5-7 Working Days
+                        </div>
+                    </article>
+                                    <article x-show="matchesFaq('How to Order?', 'Just, share the product link which you wish to Buy. Rest of all our team will handle it')" x-cloak class="border-b border-slate-200 last:border-b-0">
+                        <button type="button" @click="toggle(2)" class="flex w-full items-center justify-between py-4 text-left font-semibold text-slate-800">
+                            <span>How to Order?</span>
+                            <i class="fas fa-chevron-down text-slate-400 transition-transform" :class="isOpen(2) ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="isOpen(2)" class="pb-4 text-sm leading-7 text-slate-600">
+                            Just, share the product link which you wish to Buy. Rest of all our team will handle it
+                        </div>
+                    </article>
+                                    <article x-show="matchesFaq('Cost Calculator', 'We Have Totally Transparent Cost Calculator System without any hidden charges.')" x-cloak class="border-b border-slate-200 last:border-b-0">
+                        <button type="button" @click="toggle(1)" class="flex w-full items-center justify-between py-4 text-left font-semibold text-slate-800">
+                            <span>Cost Calculator</span>
+                            <i class="fas fa-chevron-down text-slate-400 transition-transform" :class="isOpen(1) ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="isOpen(1)" class="pb-4 text-sm leading-7 text-slate-600">
+                            We Have Totally Transparent Cost Calculator System without any hidden charges.
+                        </div>
+                    </article>
+                            </div>
+
+            <div x-show="filteredFaqs.length === 0" x-cloak class="py-8 text-center text-slate-500">
+                <i class="fas fa-search mb-2 text-3xl text-slate-300"></i>
+                <p>No matching questions found. Try different keywords or <button type="button" @click="openTicketModal()" class="font-bold text-indigo-600 hover:underline">contact support</button>.</p>
+            </div>
+        </section>
+
+        <section class="mb-12 rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50 p-6 text-center md:rounded-3xl md:p-8">
+            <h3 class="mb-2 text-lg font-black text-slate-900 md:text-xl">Still need help?</h3>
+            <p class="mb-4 text-sm text-slate-600 md:mb-6 md:text-base">Our support team is ready to assist you with any questions.</p>
+            <button type="button" @click="openTicketModal()" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-indigo-700 md:px-8 md:py-3 md:text-base">
+                <i class="fas fa-headset"></i> Create a Ticket
+            </button>
+        </section>
+
+        <div x-show="ticketModalOpen" x-cloak class="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm" @click.self="closeTicketModal()">
+            <div class="relative w-full max-w-lg rounded-2xl bg-white p-5 md:rounded-3xl md:p-8">
+                <button type="button" @click="closeTicketModal()" class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-400 transition-colors hover:bg-slate-200 md:right-4 md:top-4">
+                    <i class="fas fa-times text-sm"></i>
+                </button>
+                <div class="mb-4 flex items-center gap-2 md:mb-6 md:gap-3">
+                    <i class="fas fa-ticket-alt text-xl text-indigo-500 md:text-2xl"></i>
+                    <h3 class="text-lg font-black text-slate-900 md:text-xl">Submit a Ticket</h3>
+                </div>
+                <p class="mb-4 text-xs text-slate-500 md:mb-6 md:text-sm">Fill out the form below and we&apos;ll get back to you via email within 24 hours.</p>
+
+                <form method="POST" action="https://merowish.com.np/help-center/tickets" class="space-y-3 md:space-y-4">
+                    <input type="hidden" name="_token" value="XldAPAzT636nKQNtUjFZ7rM0484vGznbvYxZ7IYF" autocomplete="off">                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700 md:text-sm">Your Name</label>
+                        <input type="text" name="full_name" value="" required class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 transition focus:border-indigo-500 focus:bg-white focus:outline-none md:px-4 md:py-2.5">
+                                            </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700 md:text-sm">Email Address</label>
+                        <input type="email" name="email" value="" required class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 transition focus:border-indigo-500 focus:bg-white focus:outline-none md:px-4 md:py-2.5">
+                                            </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700 md:text-sm">Order Number (optional)</label>
+                        <input type="text" name="order_number" value="" class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 transition focus:border-indigo-500 focus:bg-white focus:outline-none md:px-4 md:py-2.5">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700 md:text-sm">Your Question / Issue</label>
+                        <textarea name="message" rows="4" required class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 transition focus:border-indigo-500 focus:bg-white focus:outline-none md:px-4 md:py-2.5"></textarea>
+                                            </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700 md:text-sm">Security Check</label>
+                        <div class="flex flex-col gap-2 rounded-xl border-2 border-slate-200 bg-slate-50 p-3 sm:flex-row sm:items-center md:p-4">
+                            <div class="relative flex min-h-12 flex-1 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white px-4 py-2">
+                                <span class="absolute left-3 top-1/2 h-px w-5/6 -rotate-6 bg-rose-400/70"></span>
+                                <span class="absolute left-2 top-1/2 h-px w-11/12 rotate-12 bg-indigo-400/70"></span>
+                                <span class="absolute left-1/4 top-1/2 h-px w-1/2 rotate-45 bg-slate-400/60"></span>
+                                <span class="relative font-mono text-lg font-black tracking-widest text-slate-800 md:text-xl">
+                                    9 - 1 = ?
+                                </span>
+                            </div>
+                            <input type="number" name="captcha_answer" value="" required inputmode="numeric" autocomplete="off" placeholder="Answer" class="w-full rounded-xl border-2 border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition focus:border-indigo-500 focus:outline-none sm:w-28 md:px-4 md:py-2.5">
+                        </div>
+                                            </div>
+                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2.5 text-sm font-bold text-white transition-colors hover:bg-indigo-700 md:py-3 md:text-base">
+                        <i class="fas fa-paper-plane"></i> Send Ticket
+                    </button>
+                    <p class="mt-2 text-center text-[10px] text-slate-400 md:mt-3 md:text-xs">We&apos;ll respond to your email address within 24 hours.</p>
+                </form>
+            </div>
+        </div>
+    </main>
+        </main>
+
+        <div x-cloak class="drawer-overlay fixed inset-0 z-[250]" :class="{ active: notificationSheetOpen }" @click="closeNotificationSheet()"></div>
+
+        <div x-cloak class="drawer-content fixed bottom-0 left-0 right-0 z-[251] overflow-y-auto bg-white p-5 dark:bg-slate-900 md:p-8" :class="{ active: notificationSheetOpen }">
+            <div class="mx-auto max-w-[520px]">
+                <div class="mx-auto h-2 w-24 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+                <div class="mt-6 flex items-start justify-between gap-4">
+                    <div>
+                        <h3 class="text-3xl font-black text-slate-900 dark:text-slate-100">Notifications</h3>
+                        <p class="mt-2 text-base text-slate-400" x-text="notificationDescription()"></p>
+                    </div>
+                    <button type="button" @click="closeNotificationSheet()" class="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-2xl text-slate-800 transition-colors hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+                        <i class="fas fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="mt-8 rounded-[28px] border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-black uppercase tracking-[0.18em] text-slate-400">Browser Permission</p>
+                            <p class="mt-2 text-lg font-black text-slate-900 capitalize dark:text-slate-100" x-text="notificationPermissionLabel()"></p>
+                        </div>
+                        <span class="rounded-full px-3 py-1 text-xs font-black uppercase tracking-[0.16em]" :class="notificationBadgeClass()" x-text="notificationBadgeText()"></span>
+                    </div>
+
+                    <p class="mt-5 text-sm leading-7 text-slate-600 dark:text-slate-300" x-show="notificationsSupported && notificationPermission === 'default'" x-cloak>
+                        Enable browser notifications to receive order updates and delivery alerts inside Merowish.
+                    </p>
+                    <p class="mt-5 text-sm leading-7 text-slate-600 dark:text-slate-300" x-show="notificationsSupported && notificationPermission === 'granted'" x-cloak>
+                        Browser permission is granted. Use the button below to <span x-text="notificationsEnabled ? 'mute' : 'enable'"></span> Merowish notifications on this device.
+                    </p>
+                    <p class="mt-5 text-sm leading-7 text-slate-600 dark:text-slate-300" x-show="notificationsSupported && notificationPermission === 'denied'" x-cloak>
+                        Notifications are blocked by your browser. Open your browser site settings for this page and allow notifications to enable them again.
+                    </p>
+                    <p class="mt-5 text-sm leading-7 text-slate-600 dark:text-slate-300" x-show="! notificationsSupported" x-cloak>
+                        This browser does not support the Notifications API, so Merowish cannot request notification permission here.
+                    </p>
+                </div>
+
+                <div class="mt-8 flex flex-wrap justify-end gap-3">
+                    <button type="button" @click="closeNotificationSheet()" class="rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-black text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">Cancel</button>
+                    <button
+                        type="button"
+                        @click="handleNotificationAction()"
+                        :disabled="notificationActionDisabled()"
+                        :class="notificationActionDisabled() ? 'cursor-not-allowed opacity-60' : ''"
+                        class="rounded-full bg-[linear-gradient(135deg,#4f46e5,#7c3aed,#ec4899)] px-6 py-3 text-sm font-black text-white shadow-[0_18px_36px_rgba(99,102,241,0.22)]"
+                    >
+                        <span x-text="notificationActionLabel()"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="hidden md:block bg-slate-900 py-16 text-slate-400 mt-20">
+    <div class="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-6 md:grid-cols-4">
+        <div class="col-span-1 md:col-span-1">
+            <div class="mb-6 flex items-center gap-2 text-white">
+                <div class="rounded-xl bg-indigo-600 p-2 text-white"><i class="fas fa-box"></i></div>
+                <span class="text-2xl font-black tracking-tighter">Merowish Int'l Logistic</span>
+            </div>
+                        <div class="flex gap-4">
+                <a href="https://www.facebook.com/com.merowish" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-800 text-white transition-colors hover:bg-indigo-600"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-800 text-white transition-colors hover:bg-indigo-600"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-800 text-white transition-colors hover:bg-indigo-600"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div>
+            <h4 class="mb-6 text-xs font-bold uppercase tracking-widest text-white">Global Stores</h4>
+            <ul class="space-y-4 text-sm">
+                                    <li><a href="#" class="transition-colors hover:text-white">Amazon.in</a></li>
+                                    <li><a href="#" class="transition-colors hover:text-white">Flipkart.com</a></li>
+                                    <li><a href="#" class="transition-colors hover:text-white">Myntra.com</a></li>
+                                    <li><a href="#" class="transition-colors hover:text-white">Zara.in</a></li>
+                            </ul>
+        </div>
+        <div>
+            <h4 class="mb-6 text-xs font-bold uppercase tracking-widest text-white">Support</h4>
+            <ul class="space-y-4 text-sm">
+                                    <li><a href="https://merowish.com.np/termsofuse" class="transition-colors hover:text-white">Terms &amp; Condition</a></li>
+                                    <li><a href="https://merowish.com.np/returnpolicy" class="transition-colors hover:text-white">Return Policy</a></li>
+                                    <li><a href="https://merowish.com.np/blog" class="transition-colors hover:text-white">Blog</a></li>
+                                    <li><a href="#" class="transition-colors hover:text-white">How it Works</a></li>
+                                    <li><a href="https://merowish.com.np/help-center" class="transition-colors hover:text-white">FAQs</a></li>
+                                    <li><a href="https://merowish.com.np/help-center" class="transition-colors hover:text-white">Contact Us</a></li>
+                            </ul>
+        </div>
+        <div>
+            <h4 class="mb-6 text-xs font-bold uppercase tracking-widest text-white">Download App</h4>
+            <p class="mb-4 text-sm">Get Special Discount on your first order on App.</p>
+            <div class="space-y-3">
+                <a href="https://apps.apple.com/au/app/merowish/id6767874633"  target="_blank" rel="noopener noreferrer"  class="flex cursor-pointer items-center gap-3 rounded-xl bg-slate-800 p-3 hover:bg-slate-700">
+                    <i class="fab fa-apple text-2xl text-white"></i>
+                    <div><p class="text-[10px]">Download on</p><p class="text-xs font-bold text-white">App Store</p></div>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.merowish.app"  target="_blank" rel="noopener noreferrer"  class="flex cursor-pointer items-center gap-3 rounded-xl bg-slate-800 p-3 hover:bg-slate-700">
+                    <i class="fab fa-google-play text-2xl text-white"></i>
+                    <div><p class="text-[10px]">Get it on</p><p class="text-xs font-bold text-white">Google Play</p></div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="mx-auto mt-16 flex max-w-[1400px] justify-between border-t border-slate-800 px-6 pt-8 text-xs">
+        <p>&copy; 2026 Merowish Technologies. All rights reserved.</p>
+        <div class="flex gap-6">
+                            <a href="https://merowish.com.np/privacypolicy">Privacy Policy</a>
+                            <a href="https://merowish.com.np/termsofuse">Terms of Service</a>
+                    </div>
+    </div>
+</footer>
+
+
+        
+
+        <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs"></script>
+
+        <div
+            x-cloak
+            class="mw-create-order-overlay fixed inset-0 z-[52] lg:hidden"
+            :class="{ 'is-open': createOrderMenuOpen }"
+            @click="closeCreateOrderMenu()"
+        ></div>
+
+        <div
+            x-cloak
+            class="mw-create-order-menu lg:hidden"
+            :class="{ 'is-open': createOrderMenuOpen }"
+        >
+            <div class="mw-create-order-menu-inner flex flex-col gap-4" @click.stop>
+                <a
+                    href="https://merowish.com.np/create-order?flow=QUICK"
+                    class="mw-create-order-option quick"
+                    @click="closeCreateOrderMenu()"
+                >
+                    <span class="mw-create-order-option-icon" aria-hidden="true">
+                        <dotlottie-player src="/assets/lottie/order-flows/quick-order.json" background="transparent" speed="1" loop autoplay></dotlottie-player>
+                    </span>
+                    <span class="mw-create-order-option-label">Quick Order</span>
+                </a>
+                <a
+                    href="https://merowish.com.np/create-order?flow=BUY_FOR_ME"
+                    class="mw-create-order-option merowish"
+                    @click="closeCreateOrderMenu()"
+                >
+                    <span class="mw-create-order-option-icon" aria-hidden="true">
+                        <dotlottie-player src="/assets/lottie/order-flows/buy-for-me.json" background="transparent" speed="1" loop autoplay></dotlottie-player>
+                    </span>
+                    <span class="mw-create-order-option-label">Buy For Me</span>
+                </a>
+                <a
+                    href="https://merowish.com.np/create-order?flow=SELF_ORDER"
+                    class="mw-create-order-option self"
+                    @click="closeCreateOrderMenu()"
+                >
+                    <span class="mw-create-order-option-icon" aria-hidden="true">
+                        <dotlottie-player src="/assets/lottie/order-flows/self-order.json" background="transparent" speed="1" loop autoplay></dotlottie-player>
+                    </span>
+                    <span class="mw-create-order-option-label">Self Order</span>
+                </a>
+            </div>
+        </div>
+
+        <nav class="mw-bottom-nav fixed bottom-0 left-0 right-0 z-[60] flex items-center justify-between border-t px-5 py-3 lg:hidden">
+            <a href="https://merowish.com.np" class="nav-item flex flex-col items-center gap-1 ">
+                <div class="nav-icon-bg"><i class="fas fa-home"></i></div>
+                <span class="text-[9px] font-bold">Home</span>
+            </a>
+            <a href="https://merowish.com.np/calculator" class="nav-item flex flex-col items-center gap-1 ">
+                <div class="nav-icon-bg"><i class="fas fa-calculator"></i></div>
+                <span class="text-[9px] font-bold">Calculator</span>
+            </a>
+            <div class="nav-item flex flex-col items-center gap-1">
+                <div class="relative flex items-center justify-center nav-icon-bg !bg-transparent">
+                    <button
+                        type="button"
+                        class="mw-fab-link !absolute !top-[-1.85rem] !left-1/2 !-translate-x-1/2 !m-0"
+                        @click="toggleCreateOrderMenu()"
+                        :aria-label="createOrderMenuOpen ? 'Close create order menu' : 'Open create order menu'"
+                    >
+                        <span x-show="!createOrderMenuOpen" x-transition.opacity class="fab-button text-white">
+                            <img src="/cropped.png" alt="Create order" class="mw-fab-logo">
+                        </span>
+                        <span x-show="createOrderMenuOpen" x-transition.opacity class="mw-fab-close" aria-hidden="true">
+                            <i class="fas fa-xmark"></i>
+                        </span>
+                    </button>
+                </div>
+                <span class="text-[9px] font-bold whitespace-nowrap">Create Order</span>
+            </div>
+            <a href="https://merowish.com.np/myshipments" class="nav-item flex flex-col items-center gap-1 ">
+                <div class="nav-icon-bg"><i class="fas fa-truck"></i></div>
+                <span class="text-[9px] font-bold">Shipment</span>
+            </a>
+            <a href="https://merowish.com.np/login" class="nav-item flex flex-col items-center gap-1 ">
+                <div class="nav-icon-bg"><i class="fas fa-user"></i></div>
+                <span class="text-[9px] font-bold">Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="https://merowish.com.np/flux/flux.min.js?id=9692f2aa" data-navigate-once></script>
+    
+    
+    <script src="https://merowish.com.np/livewire-18a709a4/livewire.min.js?id=1c586ae0"   data-csrf="XldAPAzT636nKQNtUjFZ7rM0484vGznbvYxZ7IYF" data-module-url="https://merowish.com.np/livewire-18a709a4" data-update-uri="https://merowish.com.np/livewire-18a709a4/update" data-navigate-once="true"></script>
+</body>
+</html>
